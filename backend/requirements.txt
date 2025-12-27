@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+faiss-cpu
+numpy
+python-dotenv
+PyPDF2
+sqlalchemy
+requests
+redis   

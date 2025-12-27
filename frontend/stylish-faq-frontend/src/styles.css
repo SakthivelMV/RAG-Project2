@@ -1,0 +1,302 @@
+
+/* ---------- CSS Variables, Themes ---------- */
+:root {
+  --bg-start: #f7f7ff;
+  --bg-mid: #ffffff;
+  --bg-end: #fff0f3;
+
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: #e6e6ef;
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+
+  --brand: #4f46e5;        
+  --brand-2: #22c55e;      
+  --brand-3: #f59e0b;      
+  --brand-4: #ef4444;      
+  --brand-5: #8b5cf6;      
+
+  --shadow-glass: 0 8px 32px rgba(31, 38, 135, 0.2);
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-xxl: 28px;
+
+  --chat-user-bg: #4f46e5;
+  --chat-user-text: #ffffff;
+  --chat-assistant-bg: rgba(255, 255, 255, 0.75);
+  --chat-assistant-text: #111827;
+
+  
+.badge.gray   { background-color: #6b7280; color: #fff; }
+.badge.blue   { background-color: #3b82f6; color: #fff; }
+.badge.purple { background-color: #8b5cf6; color: #fff; }
+.badge.orange { background-color: #f97316; color: #fff; }
+.badge.amber  { background-color: #f59e0b; color: #fff; }
+.badge.green  { background-color: #22c55e; color: #fff; }
+
+}
+
+
+.dark {
+  --bg-start: #1e293b; /* Slate */
+  --bg-mid:   #0f172a; /* Deep slate */
+  --bg-end:   #1e293b;
+
+  --card-bg: rgba(30, 41, 59, 0.75); /* Glass effect */
+  --card-border: #334155;
+
+  --text-main: #f1f5f9; /* Light gray for readability */
+  --text-muted: #94a3b8;
+
+  --chat-assistant-bg: rgba(51, 65, 85, 0.8);
+  --chat-assistant-text: #f8fafc;
+}
+
+/* ---------- Base design ---------- */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans";
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-start), var(--bg-mid), var(--bg-end));
+}
+
+/* ---------- Layout ---------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header, .footer {
+  position: sticky;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--card-bg) 75%, transparent);
+  border-bottom: 1px solid var(--card-border);
+}
+.header { top: 0; }
+.footer {
+  bottom: 0;
+  border-top: 1px solid var(--card-border);
+  border-bottom: none;
+}
+
+.header-inner, .footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Controls ---------- */
+.select, .btn, .textarea, .input {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-radius: 12px;
+}
+
+.select, .btn {
+  padding: 10px 12px;
+}
+
+.btn {
+  background: var(--brand);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.theme-toggle {
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  padding: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.textarea {
+  width: 100%;
+  padding: 12px;
+  resize: vertical;
+  min-height: 56px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-xxl);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+
+/* ---------- Grid de3sign---------- */
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: 2fr 1fr;
+}
+
+@media (max-width: 1024px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ---------- Upload Dropzone ---------- */
+.dropzone {
+  border: 2px dashed var(--card-border);
+  border-radius: var(--radius-xl);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+  display: flex; align-items: center; gap: 12px;
+}
+.dropzone.drag-active {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+.drop-desc {
+  display: flex; flex-direction: column;
+}
+.drop-title { font-weight: 600; }
+.drop-sub { font-size: 13px; color: var(--text-muted); }
+.drop-progress { margin-left: auto; font-size: 13px; color: var(--brand); }
+
+/* ---------- Chatdesign ---------- */
+.chat-wrap { height: 54vh; overflow-y: auto; padding-right: 6px; }
+.msg-row { display: flex; margin: 10px 0; }
+.msg-row.user { justify-content: flex-end; }
+.msg-bubble {
+  max-width: 80%;
+  border-radius: 16px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+  line-height: 1.55;
+}
+.msg-bubble.user {
+  background: var(--chat-user-bg);
+  color: var(--chat-user-text);
+  border-top-right-radius: 4px;
+}
+.msg-bubble.assistant {
+  background: var(--chat-assistant-bg);
+  color: var(--chat-assistant-text);
+  border-top-left-radius: 4px;
+  box-shadow: var(--shadow-glass);
+}
+.assistant-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--brand) 60%, var(--text-main));
+  margin-bottom: 6px;
+}
+
+
+/* Tips card layout */
+.tips-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+}
+
+/* 2 columns, 2 rows; neat spacing */
+.badges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* two in up row, two in down row */
+  gap: 12px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Base badge style */
+.badge {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 12px;
+  color: #fff;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 6px 14px rgba(0,0,0,.12);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.badge:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+/* Individual badge colors */
+.badge-uploading { background-color: #8b5cf6; } /* Purple */
+.badge-ask       { background-color: #3b82f6; } /* Blue */
+.badge-switch    { background-color: #f97316; } /* Orange */
+.badge-cache     { background-color: #22c55e; } /* Green */
+
+/* Make badges stack into a single column on small screens */
+@media (max-width: 600px) {
+  .badges { grid-template-columns: 1fr; }
+}
+
+
+
+/* ---------- Cache status ---------- */
+.cache-status {
+  margin-top: 6px;
+  display: inline-block;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  border: 1px solid var(--card-border);
+}
+.cache-hit { background: color-mix(in srgb, #22c55e 15%, var(--card-bg)); }
+.cache-miss{ background: color-mix(in srgb, #6b7280 15%, var(--card-bg)); }
+
+/* ---------- Typing indicator ---------- */
+.typing {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text-muted);
+}
+.typing-dot {
+  width: 8px; height: 8px;
+  border-radius: 999px;
+  background: var(--brand);
+  animation: ping 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ping {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  50%  { transform: scale(1);   opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.8; }
+}
+
+/* ---------- Footer ---------- */
+.footer-note { font-size: 12px; color: var(--text-muted); }
